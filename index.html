@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signature Fits – Wear Your Signature</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A96E;
+  --gold-light:#E8D5B0;
+  --gold-dark:#9A7A4A;
+  --black:#0A0A0A;
+  --off-black:#111111;
+  --navy:#0D1B2A;
+  --navy-mid:#1A2E42;
+  --white:#FAFAF8;
+  --light-gray:#F4F2EF;
+  --mid-gray:#D8D5CF;
+  --dark-gray:#4A4845;
+  --text-muted:#7A7772;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--white);color:var(--black);overflow-x:hidden}
+ 
+/* ── HEADER ── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,10,0.95);
+  backdrop-filter:blur(8px);
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;
+  border-bottom:1px solid rgba(201,169,110,0.2);
+}
+.logo-wrap{display:flex;align-items:center;gap:14px}
+.logo-img{height:42px;width:42px;object-fit:contain}
+.logo-text h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:600;letter-spacing:0.12em;
+  color:var(--gold);line-height:1;
+}
+.logo-text p{
+  font-size:0.55rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--mid-gray);margin-top:3px;
+}
+nav{display:flex;gap:32px}
+nav a{
+  font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--mid-gray);text-decoration:none;
+  transition:color 0.3s;
+}
+nav a:hover{color:var(--gold)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-toggle span{width:22px;height:1px;background:var(--gold)}
+ 
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--black) 0%,var(--navy) 50%,var(--off-black) 100%);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
+  padding:100px 5% 60px;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,169,110,0.08) 0%,transparent 70%);
+}
+.hero-badge{
+  font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(201,169,110,0.4);
+  padding:6px 20px;border-radius:20px;margin-bottom:28px;
+  opacity:0;animation:fadeUp 0.8s 0.2s forwards;
+}
+.hero h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3rem,8vw,6.5rem);font-weight:300;
+  color:var(--white);line-height:1.0;letter-spacing:0.04em;
+  opacity:0;animation:fadeUp 0.8s 0.4s forwards;
+}
+.hero h2 em{color:var(--gold);font-style:italic}
+.hero-sub{
+  font-size:clamp(0.75rem,1.5vw,0.9rem);letter-spacing:0.15em;
+  text-transform:uppercase;color:var(--mid-gray);
+  margin-top:20px;max-width:480px;line-height:1.8;
+  opacity:0;animation:fadeUp 0.8s 0.6s forwards;
+}
+.hero-divider{
+  width:60px;height:1px;background:var(--gold);
+  margin:28px auto;opacity:0;animation:fadeUp 0.8s 0.7s forwards;
+}
+.hero-desc{
+  font-size:0.8rem;color:var(--text-muted);
+  max-width:520px;line-height:1.9;letter-spacing:0.05em;
+  opacity:0;animation:fadeUp 0.8s 0.8s forwards;
+}
+.hero-cta{
+  margin-top:36px;
+  display:flex;gap:16px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:fadeUp 0.8s 1s forwards;
+}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+  border:none;padding:13px 32px;
+  font-family:'Montserrat',sans-serif;font-size:0.65rem;
+  letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  cursor:pointer;transition:all 0.3s;
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{
+  background:transparent;color:var(--gold);
+  border:1px solid rgba(201,169,110,0.5);padding:13px 32px;
+  font-family:'Montserrat',sans-serif;font-size:0.65rem;
+  letter-spacing:0.2em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;transition:all 0.3s;
+}
+.btn-outline:hover{border-color:var(--gold);background:rgba(201,169,110,0.06);transform:translateY(-2px)}
+ 
+/* ── CATEGORIES ── */
+.categories{
+  padding:90px 5%;
+  background:var(--light-gray);
+  text-align:center;
+}
+.section-label{
+  font-size:0.6rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:10px;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:400;
+  color:var(--navy);letter-spacing:0.05em;margin-bottom:10px;
+}
+.section-line{
+  width:40px;height:1px;background:var(--gold);
+  margin:16px auto 50px;
+}
+.cat-grid{
+  display:flex;gap:30px;justify-content:center;flex-wrap:wrap;
+  max-width:900px;margin:0 auto;
+}
+.cat-item{
+  display:flex;flex-direction:column;align-items:center;
+  cursor:pointer;text-decoration:none;
+}
+.cat-circle{
+  width:130px;height:130px;border-radius:50%;
+  overflow:hidden;border:2px solid rgba(201,169,110,0.3);
+  position:relative;
+  animation:float 4s ease-in-out infinite;
+  transition:border-color 0.3s,transform 0.3s;
+  background:var(--navy);
+}
+.cat-circle:hover{border-color:var(--gold)}
+.cat-item:nth-child(2) .cat-circle{animation-delay:0.5s}
+.cat-item:nth-child(3) .cat-circle{animation-delay:1s}
+.cat-item:nth-child(4) .cat-circle{animation-delay:1.5s}
+.cat-circle img{width:100%;height:100%;object-fit:cover;opacity:0.8;transition:opacity 0.3s}
+.cat-circle:hover img{opacity:1}
+.cat-circle-icon{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;
+}
+.cat-name{
+  margin-top:14px;font-size:0.65rem;letter-spacing:0.18em;
+  text-transform:uppercase;color:var(--navy);font-weight:500;
+}
+ 
+/* ── SECTION INTRO (alternating layout) ── */
+.cat-section{padding:80px 5%}
+.cat-section:nth-child(even){background:var(--light-gray)}
+.section-intro{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;max-width:1100px;
+  margin:0 auto 60px;
+}
+.section-intro.reverse .intro-img{order:2}
+.section-intro.reverse .intro-text{order:1}
+.intro-img{
+  border-radius:2px;overflow:hidden;
+  aspect-ratio:4/3;background:var(--navy-mid);
+  position:relative;
+}
+.intro-img img{width:100%;height:100%;object-fit:cover}
+.intro-img-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:4rem;background:var(--navy-mid);
+}
+.intro-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(201,169,110,0.1) 0%,transparent 60%);
+}
+.intro-text .section-label{text-align:left;margin-bottom:8px}
+.intro-text h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(2rem,4vw,3rem);font-weight:400;
+  color:var(--navy);line-height:1.1;margin-bottom:16px;
+}
+.intro-text p{
+  font-size:0.8rem;color:var(--dark-gray);line-height:1.9;
+  letter-spacing:0.03em;max-width:400px;
+}
+.intro-text .section-line{margin:20px 0}
+ 
+/* ── PRODUCT GRID ── */
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:24px;max-width:1100px;margin:0 auto;
+}
+.product-card{
+  background:var(--white);border:1px solid rgba(201,169,110,0.15);
+  overflow:hidden;transition:transform 0.3s,box-shadow 0.3s;
+  cursor:pointer;
+}
+.product-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.1);
+}
+.product-img{
+  aspect-ratio:1;overflow:hidden;background:var(--light-gray);
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;position:relative;
+}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.4s}
+.product-card:hover .product-img img{transform:scale(1.05)}
+.product-info{padding:16px}
+.product-name{
+  font-size:0.75rem;letter-spacing:0.08em;
+  color:var(--navy);font-weight:500;margin-bottom:6px;
+}
+.product-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;color:var(--gold-dark);font-weight:600;
+  margin-bottom:12px;
+}
+.btn-buy{
+  width:100%;background:var(--navy);color:var(--gold-light);
+  border:none;padding:10px;
+  font-family:'Montserrat',sans-serif;font-size:0.6rem;
+  letter-spacing:0.18em;text-transform:uppercase;font-weight:500;
+  cursor:pointer;transition:all 0.3s;
+}
+.btn-buy:hover{background:var(--gold);color:var(--black)}
+ 
+/* ── POPUP MODAL ── */
+.overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,0.75);
+  z-index:1000;display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.overlay.open{display:flex}
+.modal{
+  background:var(--white);max-width:520px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  border-top:3px solid var(--gold);
+  position:relative;
+}
+.modal-header{
+  background:var(--navy);color:var(--white);
+  padding:24px 28px;
+  display:flex;justify-content:space-between;align-items:flex-start;
+}
+.modal-header h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-weight:400;letter-spacing:0.05em;
+  color:var(--gold-light);
+}
+.modal-header p{font-size:0.7rem;color:var(--mid-gray);letter-spacing:0.1em;margin-top:4px}
+.modal-close{
+  background:none;border:none;color:var(--mid-gray);
+  font-size:1.4rem;cursor:pointer;line-height:1;margin-top:-2px;
+  transition:color 0.2s;
+}
+.modal-close:hover{color:var(--gold)}
+.modal-body{padding:28px}
+.form-section-title{
+  font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold-dark);border-bottom:1px solid var(--mid-gray);
+  padding-bottom:8px;margin:20px 0 14px;
+}
+.form-section-title:first-child{margin-top:0}
+.form-group{margin-bottom:14px}
+.form-group label{
+  display:block;font-size:0.62rem;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--dark-gray);margin-bottom:5px;
+}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;border:1px solid var(--mid-gray);
+  padding:10px 12px;font-family:'Montserrat',sans-serif;
+  font-size:0.8rem;color:var(--black);background:var(--white);
+  outline:none;transition:border-color 0.2s;border-radius:0;
+  -webkit-appearance:none;
+}
+.form-group input:focus,.form-group select:focus{border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product-summary{
+  background:var(--light-gray);padding:14px;
+  margin-bottom:6px;
+  display:flex;gap:12px;align-items:center;
+}
+.product-summary-icon{font-size:1.5rem}
+.product-summary-info p{font-size:0.75rem;font-weight:500;color:var(--navy)}
+.product-summary-info span{font-size:0.8rem;color:var(--gold-dark);font-family:'Cormorant Garamond',serif;font-weight:600}
+.btn-submit{
+  width:100%;background:var(--gold);color:var(--black);
+  border:none;padding:14px;margin-top:20px;
+  font-family:'Montserrat',sans-serif;font-size:0.65rem;
+  letter-spacing:0.2em;text-transform:uppercase;font-weight:600;
+  cursor:pointer;transition:background 0.3s;
+}
+.btn-submit:hover{background:var(--gold-dark);color:var(--white)}
+.success-msg{
+  text-align:center;padding:40px 28px;display:none;
+}
+.success-msg.show{display:block}
+.success-icon{font-size:3rem;margin-bottom:16px}
+.success-msg h3{
+  font-family:'Cormorant Garamond',serif;font-size:1.6rem;
+  color:var(--navy);margin-bottom:10px;
+}
+.success-msg p{font-size:0.78rem;color:var(--text-muted);line-height:1.7}
+ 
+/* ── WHATSAPP FLOAT ── */
+.wa-btn{
+  position:fixed;bottom:28px;right:28px;z-index:999;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:transform 0.3s;
+}
+.wa-btn:hover{transform:scale(1.1)}
+.wa-btn svg{width:30px;height:30px;fill:white}
+ 
+/* ── FOOTER ── */
+footer{
+  background:var(--black);color:var(--mid-gray);
+  text-align:center;padding:50px 5%;
+}
+footer .logo-f{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;color:var(--gold);letter-spacing:0.1em;margin-bottom:8px;
+}
+footer p{font-size:0.65rem;letter-spacing:0.12em;margin-bottom:6px}
+footer .divider-f{width:40px;height:1px;background:var(--gold-dark);margin:20px auto}
+footer small{font-size:0.6rem;color:var(--dark-gray);letter-spacing:0.1em}
+ 
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+.fade-in{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.fade-in.visible{opacity:1;transform:none}
+ 
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{display:none;position:fixed;top:70px;left:0;right:0;background:rgba(10,10,10,0.97);flex-direction:column;padding:20px 5%;gap:20px}
+  nav.open{display:flex}
+  .nav-toggle{display:flex}
+  .section-intro{grid-template-columns:1fr;gap:30px}
+  .section-intro.reverse .intro-img{order:1}
+  .section-intro.reverse .intro-text{order:2}
+  .form-row{grid-template-columns:1fr}
+  .cat-grid{gap:18px}
+  .cat-circle{width:100px;height:100px}
+}
+</style>
+</head>
+<body>
+ 
+<!-- HEADER -->
+<header>
+  <div class="logo-wrap">
+    <img class="logo-img" src="/mnt/user-data/uploads/1000337158.png" alt="Signature Fits Logo" onerror="this.style.display='none'">
+    <div class="logo-text">
+      <h1>Signature Fits</h1>
+      <p>Wear Your Signature</p>
+    </div>
+  </div>
+  <nav id="main-nav">
+    <a href="#tshirts">T-Shirts</a>
+    <a href="#home-accessories">Home</a>
+    <a href="#watches">Watches</a>
+    <a href="#islamic">Islamic</a>
+  </nav>
+  <div class="nav-toggle" id="nav-toggle" onclick="document.getElementById('main-nav').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Est. 2024 — Premium Lifestyle Brand</div>
+  <h2>Wear Your<br><em>Signature</em></h2>
+  <p class="hero-sub">Premium Clothing &amp; Lifestyle — Crafted for Those Who Set the Standard</p>
+  <div class="hero-divider"></div>
+  <p class="hero-desc">Signature Fits is a premium clothing and lifestyle brand curating exclusive pieces — from refined apparel to thoughtfully selected accessories that define your personal style.</p>
+  <div class="hero-cta">
+    <button class="btn-gold" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore Collection</button>
+    <button class="btn-outline" onclick="window.open('https://wa.me/923244748753','_blank')">WhatsApp Us</button>
+  </div>
+</section>
+ 
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <p class="section-label">Our Collections</p>
+  <h2 class="section-title">Shop by Category</h2>
+  <div class="section-line"></div>
+  <div class="cat-grid">
+    <a class="cat-item" href="#tshirts">
+      <div class="cat-circle">
+        <div class="cat-circle-icon">👕</div>
+      </div>
+      <span class="cat-name">T-Shirts</span>
+    </a>
+    <a class="cat-item" href="#home-accessories">
+      <div class="cat-circle">
+        <div class="cat-circle-icon">🏠</div>
+      </div>
+      <span class="cat-name">Home Accessories</span>
+    </a>
+    <a class="cat-item" href="#watches">
+      <div class="cat-circle">
+        <div class="cat-circle-icon">🕐</div>
+      </div>
+      <span class="cat-name">Watches</span>
+    </a>
+    <a class="cat-item" href="#islamic">
+      <div class="cat-circle">
+        <div class="cat-circle-icon">📿</div>
+      </div>
+      <span class="cat-name">Islamic Accessories</span>
+    </a>
+  </div>
+</section>
+ 
+<!-- SECTION 1: T-SHIRTS -->
+<section class="cat-section" id="tshirts">
+  <div class="section-intro fade-in">
+    <div class="intro-img">
+      <div class="intro-img-placeholder" style="background:#1a2e42;color:var(--gold-light)">👕</div>
+    </div>
+    <div class="intro-text">
+      <p class="section-label">Collection 01</p>
+      <h2>Premium<br>T-Shirts</h2>
+      <div class="section-line"></div>
+      <p>Crafted from the finest cotton blends, our T-shirt collection combines comfort with contemporary design. Each piece is tailored for a perfect fit — sophisticated enough for every occasion.</p>
+    </div>
+  </div>
+  <div class="product-grid fade-in" id="tshirts-grid"></div>
+</section>
+ 
+<!-- SECTION 2: HOME ACCESSORIES -->
+<section class="cat-section" id="home-accessories">
+  <div class="section-intro reverse fade-in">
+    <div class="intro-text">
+      <p class="section-label">Collection 02</p>
+      <h2>Home<br>Accessories</h2>
+      <div class="section-line"></div>
+      <p>Transform your living spaces with our curated home accessories collection. From elegant décor pieces to functional lifestyle items — every product is selected to elevate your everyday surroundings.</p>
+    </div>
+    <div class="intro-img">
+      <div class="intro-img-placeholder" style="background:#0d2a1a;color:#7ecfa0">🏡</div>
+    </div>
+  </div>
+  <div class="product-grid fade-in" id="home-grid"></div>
+</section>
+ 
+<!-- SECTION 3: WATCHES -->
+<section class="cat-section" id="watches">
+  <div class="section-intro fade-in">
+    <div class="intro-img">
+      <!-- Inline SVG analog watch illustration -->
+      <div class="intro-img-placeholder" style="background:#0d1b2a">
+        <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="64" y="8" width="32" height="18" rx="4" fill="#C9A96E" opacity="0.6"/>
+          <rect x="64" y="134" width="32" height="18" rx="4" fill="#C9A96E" opacity="0.6"/>
+          <circle cx="80" cy="80" r="58" fill="#1a2e42" stroke="#C9A96E" stroke-width="3"/>
+          <circle cx="80" cy="80" r="50" fill="#0d1b2a" stroke="#C9A96E" stroke-width="1.5" opacity="0.5"/>
+          <!-- Hour markers -->
+          <line x1="80" y1="34" x2="80" y2="44" stroke="#C9A96E" stroke-width="2.5"/>
+          <line x1="80" y1="116" x2="80" y2="126" stroke="#C9A96E" stroke-width="2.5"/>
+          <line x1="34" y1="80" x2="44" y2="80" stroke="#C9A96E" stroke-width="2.5"/>
+          <line x1="116" y1="80" x2="126" y2="80" stroke="#C9A96E" stroke-width="2.5"/>
+          <line x1="51" y1="41" x2="56" y2="49" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="109" y1="41" x2="104" y2="49" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="51" y1="119" x2="56" y2="111" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="109" y1="119" x2="104" y2="111" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="41" y1="51" x2="49" y2="56" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="41" y1="109" x2="49" y2="104" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="119" y1="51" x2="111" y2="56" stroke="#C9A96E" stroke-width="1.5"/>
+          <line x1="119" y1="109" x2="111" y2="104" stroke="#C9A96E" stroke-width="1.5"/>
+          <!-- Numbers -->
+          <text x="80" y="50" text-anchor="middle" font-family="serif" font-size="9" fill="#C9A96E" font-weight="bold">12</text>
+          <text x="80" y="117" text-anchor="middle" font-family="serif" font-size="9" fill="#C9A96E" font-weight="bold">6</text>
+          <text x="122" y="83" text-anchor="middle" font-family="serif" font-size="9" fill="#C9A96E" font-weight="bold">3</text>
+          <text x="38" y="83" text-anchor="middle" font-family="serif" font-size="9" fill="#C9A96E" font-weight="bold">9</text>
+          <!-- Hour hand -->
+          <line x1="80" y1="80" x2="80" y2="56" stroke="#E8D5B0" stroke-width="3" stroke-linecap="round"/>
+          <!-- Minute hand -->
+          <line x1="80" y1="80" x2="101" y2="68" stroke="#E8D5B0" stroke-width="2" stroke-linecap="round"/>
+          <!-- Second hand -->
+          <line x1="80" y1="80" x2="66" y2="98" stroke="#C9A96E" stroke-width="1" stroke-linecap="round"/>
+          <circle cx="80" cy="80" r="3" fill="#C9A96E"/>
+        </svg>
+      </div>
+    </div>
+    <div class="intro-text">
+      <p class="section-label">Collection 03</p>
+      <h2>Classic<br>Timepieces</h2>
+      <div class="section-line"></div>
+      <p>Our analog watch collection features timeless designs that speak volumes. Each timepiece is a statement of refined taste — meticulously crafted dials, premium straps, and movements that stand the test of time.</p>
+    </div>
+  </div>
+  <div class="product-grid fade-in" id="watches-grid"></div>
+</section>
+ 
+<!-- SECTION 4: ISLAMIC ACCESSORIES -->
+<section class="cat-section" id="islamic">
+  <div class="section-intro reverse fade-in">
+    <div class="intro-text">
+      <p class="section-label">Collection 04</p>
+      <h2>Islamic<br>Accessories</h2>
+      <div class="section-line"></div>
+      <p>A sacred collection of beautifully crafted Islamic accessories — from premium Tasbeeh beads and intricate prayer mats to elegantly bound Quran sets. Items curated with reverence, quality, and devotion.</p>
+    </div>
+    <div class="intro-img">
+      <div class="intro-img-placeholder" style="background:#1a0d2a;color:#c9a96e">📿</div>
+    </div>
+  </div>
+  <div class="product-grid fade-in" id="islamic-grid"></div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="logo-f">Signature Fits</div>
+  <p>Wear Your Signature</p>
+  <div class="divider-f"></div>
+  <p>📧 signaturefits.pk@gmail.com &nbsp;|&nbsp; 📞 0324-4748753</p>
+  <p style="margin-top:8px">📍 Lahore, Pakistan</p>
+  <div class="divider-f"></div>
+  <small>© 2024 Signature Fits. All rights reserved. | Premium Clothing &amp; Lifestyle Brand</small>
+</footer>
+ 
+<!-- WHATSAPP BUTTON -->
+<a class="wa-btn" href="https://wa.me/923244748753" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+ 
+<!-- ORDER POPUP -->
+<div class="overlay" id="order-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <h3>Place Your Order</h3>
+        <p id="modal-product-name">Product details</p>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-form-body">
+      <div class="product-summary">
+        <div class="product-summary-icon" id="modal-icon">🛍️</div>
+        <div class="product-summary-info">
+          <p id="modal-pname">Product Name</p>
+          <span id="modal-pprice">PKR 0</span>
+        </div>
+      </div>
+ 
+      <p class="form-section-title">Contact Information</p>
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="f-name" placeholder="Enter your full name" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="f-phone" placeholder="03XX-XXXXXXX" required>
+        </div>
+        <div class="form-group">
+          <label>Alternate Phone</label>
+          <input type="tel" id="f-alt-phone" placeholder="Optional">
+        </div>
+      </div>
+ 
+      <p class="form-section-title">Delivery Address</p>
+      <div class="form-group">
+        <label>City *</label>
+        <select id="f-city">
+          <option value="">— Select City —</option>
+          <option>Lahore</option>
+          <option>Karachi</option>
+          <option>Islamabad</option>
+          <option>Faisalabad</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Area / Sector</label>
+        <input type="text" id="f-area" placeholder="e.g. DHA Phase 5, Gulberg III">
+      </div>
+      <div class="form-group">
+        <label>Full Address *</label>
+        <input type="text" id="f-address" placeholder="House #, Street, Block...">
+      </div>
+ 
+      <button class="btn-submit" onclick="submitOrder()">Confirm Order</button>
+    </div>
+ 
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon">✅</div>
+      <h3>Order Placed Successfully!</h3>
+      <p>Thank you for your order. Our team will contact you shortly on your provided number to confirm delivery details.</p>
+      <p style="margin-top:12px;color:var(--gold-dark);font-size:0.75rem">Order sent to: signaturefits.pk@gmail.com</p>
+      <button class="btn-gold" style="margin-top:24px" onclick="closeModal()">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+ 
+<script>
+const products = {
+  tshirts: [
+    {name:'Classic Crew Neck', price:'PKR 1,499', icon:'👕'},
+    {name:'Oversized Polo Tee', price:'PKR 1,799', icon:'👕'},
+    {name:'Henley Slim Fit', price:'PKR 1,599', icon:'👕'},
+    {name:'Graphic Statement Tee', price:'PKR 1,699', icon:'👕'},
+    {name:'Minimal Logo Tee', price:'PKR 1,299', icon:'👕'},
+    {name:'V-Neck Premium Cotton', price:'PKR 1,399', icon:'👕'},
+    {name:'Striped Summer Tee', price:'PKR 1,499', icon:'👕'},
+    {name:'Signature Edition Tee', price:'PKR 2,199', icon:'👕'},
+  ],
+  home: [
+    {name:'Ceramic Candle Holder', price:'PKR 899', icon:'🕯️'},
+    {name:'Linen Throw Cushion', price:'PKR 1,299', icon:'🛋️'},
+    {name:'Bamboo Tray Set', price:'PKR 1,099', icon:'🌿'},
+    {name:'Marble Coaster Set', price:'PKR 1,499', icon:'⬜'},
+    {name:'Woven Storage Basket', price:'PKR 799', icon:'🧺'},
+    {name:'Minimalist Photo Frame', price:'PKR 699', icon:'🖼️'},
+    {name:'Aroma Reed Diffuser', price:'PKR 1,799', icon:'🌸'},
+    {name:'Wooden Desk Organizer', price:'PKR 1,199', icon:'🗂️'},
+  ],
+  watches: [
+    {name:'Royale Dress Watch', price:'PKR 5,999', icon:'⌚'},
+    {name:'Heritage Leather Strap', price:'PKR 4,499', icon:'⌚'},
+    {name:'Commander Steel', price:'PKR 6,999', icon:'⌚'},
+    {name:'Classic Roman Dial', price:'PKR 3,999', icon:'⌚'},
+    {name:'Slim Minimalist', price:'PKR 4,299', icon:'⌚'},
+    {name:'Gold-Tone Analog', price:'PKR 5,499', icon:'⌚'},
+  ],
+  islamic: [
+    {name:'Crystal Tasbeeh 99 Beads', price:'PKR 599', icon:'📿'},
+    {name:'Premium Prayer Mat', price:'PKR 1,299', icon:'🟫'},
+    {name:'Quran with Velvet Cover', price:'PKR 1,899', icon:'📖'},
+    {name:'Attar Gift Set', price:'PKR 999', icon:'🌹'},
+    {name:'Wooden Tasbih Counter', price:'PKR 449', icon:'📿'},
+    {name:'Islamic Wall Art Frame', price:'PKR 1,199', icon:'🖼️'},
+    {name:'Ittar Perfume Bottle', price:'PKR 799', icon:'✨'},
+    {name:'Prayer Beads Luxury Box', price:'PKR 1,499', icon:'📿'},
+  ]
+};
+ 
+function renderCards(gridId, items){
+  const grid = document.getElementById(gridId);
+  if(!grid)return;
+  grid.innerHTML = items.map(p=>`
+    <div class="product-card">
+      <div class="product-img">
+        <div style="font-size:3rem;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:var(--light-gray)">${p.icon}</div>
+      </div>
+      <div class="product-info">
+        <p class="product-name">${p.name}</p>
+        <p class="product-price">${p.price}</p>
+        <button class="btn-buy" onclick="openModal('${p.name}','${p.price}','${p.icon}')">Buy Now</button>
+      </div>
+    </div>
+  `).join('');
+}
+ 
+renderCards('tshirts-grid', products.tshirts);
+renderCards('home-grid', products.home);
+renderCards('watches-grid', products.watches);
+renderCards('islamic-grid', products.islamic);
+ 
+function openModal(name, price, icon){
+  document.getElementById('modal-product-name').textContent = name + ' — ' + price;
+  document.getElementById('modal-pname').textContent = name;
+  document.getElementById('modal-pprice').textContent = price;
+  document.getElementById('modal-icon').textContent = icon;
+  document.getElementById('modal-form-body').style.display = 'block';
+  document.getElementById('success-msg').classList.remove('show');
+  document.getElementById('order-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+ 
+function closeModal(){
+  document.getElementById('order-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  ['f-name','f-phone','f-alt-phone','f-area','f-address'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.value='';
+  });
+  const city = document.getElementById('f-city');
+  if(city) city.value='';
+}
+ 
+function submitOrder(){
+  const name = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const city = document.getElementById('f-city').value;
+  const address = document.getElementById('f-address').value.trim();
+  if(!name){alert('Please enter your full name.');return;}
+  if(!phone){alert('Please enter your phone number.');return;}
+  if(!city){alert('Please select your city.');return;}
+  if(!address){alert('Please enter your delivery address.');return;}
+  document.getElementById('modal-form-body').style.display = 'none';
+  document.getElementById('success-msg').classList.add('show');
+}
+ 
+document.getElementById('order-overlay').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+ 
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>v   
